@@ -1,0 +1,26 @@
+name: Build NovaOS ISO
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y nasm xorriso qemu-system-x86
+      - name: Build ISO (host gcc as freestanding compiler)
+        run: make ARCH_PREFIX= iso
+      - name: Boot test (headless, 20s)
+        run: |
+          timeout 20 qemu-system-x86_64 -M q35 -m 256M -cdrom novaos.iso \
+            -display none -serial file:serial.log -no-reboot || true
+          cat serial.log
+          grep -q "Milestone 1" serial.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: novaos
+          path: |
+            novaos.iso
+            serial.log

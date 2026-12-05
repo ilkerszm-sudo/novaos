@@ -1,0 +1,14 @@
+limine: Loading executable `boot():/boot/kernel.elf`...
+
+=== NovaOS booting (x86_64) ===
+[ok] GDT + TSS
+[ok] IDT (exceptions 0-31, IRQs 32-47)
+[ok] PIC remapped
+[ok] PMM: 254 MiB free of 255 MiB tracked
+[ok] PIT @ 100 Hz, interrupts enabled
+[ok] PMM test: frame 102000 -> c0ffee
+[ok] Framebuffer 1280x800
+tick check: uptime 1010 ms
+tick check: uptime 2010 ms
+tick check: uptime 3010 ms
+Milestone 1 / part 1 complete. Triggering test: uncomment divide-by-zero in main.c to see panic.
